@@ -36,21 +36,21 @@
       ]
     },
     {
-      "title": "Distributed Message Queue",
-      "kind": "Fault-tolerant broker",
-      "description": "A Kafka-style queue with partitioned topics, a persistent write-ahead log, consumer groups with offset tracking, and a custom HTTP Raft implementation for leader election, replication and crash recovery. Observable with Prometheus and Grafana.",
+      "title": "muxledger",
+      "kind": "Crash-safe parallel video exporter",
+      "description": "Splits a video into keyframe-aligned chunks, renders them with FFmpeg across a pool of workers, and charges credits exactly once even when a worker is killed mid-render. Postgres is both the job queue (FOR UPDATE SKIP LOCKED with expiring leases, so any idle worker reclaims a dead worker's chunk) and the credit ledger, so reserving credits while enqueueing work, and completing a job while charging for it, each happen in a single transaction. FFmpeg runs in its own process group (a Job Object on Windows) so killed renders leave no orphans, and every failure case is tested against real Postgres with no mocks.",
       "tags": [
-        "Java",
-        "Spring Boot",
-        "Raft",
-        "Docker",
-        "Testcontainers"
+        "Go",
+        "PostgreSQL",
+        "FFmpeg",
+        "SSE",
+        "Docker"
       ],
-      "url": "https://github.com/Suraj370/distributed-message-queue",
+      "url": "https://github.com/Suraj370/muxledger",
       "snippet": [
-        "raft → elect leader (term 7)",
-        "append → replicate to followers",
-        "crash → recover from WAL"
+        "kill -9 worker-2 → lease expires in 15s",
+        "reclaim → chunk #07 to worker-1 (attempt 2)",
+        "settle → 21 cr captured exactly once"
       ]
     },
     {
