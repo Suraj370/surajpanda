@@ -1,11 +1,16 @@
 [
   {
-    "title": "Full-stack Developer",
-    "company": "AIMERZ",
-    "type": "Internship",
-    "dates": "Apr 2025 — Jul 2025 · 4 mos",
-    "location": "Bengaluru, Karnataka, India · Remote",
-    "summary": "Architected and built a type-safe savings platform from zero, enabling users to create and manage multiple savings goals with automated deposit allocation.",
-    "skills": ["Front-End Development", "Agile Methodologies"]
+    "period": "2025 – Present",
+    "title": "Independent systems & AI infrastructure engineering",
+    "org": "Freelance & open source",
+    "location": null,
+    "summary": "Building crash-safe backends in Go and Postgres, and contributing fixes to open-source AI evaluation tooling (UK AISI Inspect AI)."
+  },
+  {
+    "period": "Apr 2025 – Jul 2025",
+    "title": "Full-Stack Developer Intern",
+    "org": "AIMERZ",
+    "location": "Remote",
+    "summary": "Owned the architecture of a type-safe savings platform built from zero: users run multiple savings goals, and rules allocate each deposit across them automatically."
   }
 ]
