@@ -25,6 +25,7 @@ const commands: Command[] = [
   })),
   { id: "nav-home", group: "Navigate", label: "Home", hint: "/", run: ({ push }) => push("/") },
   { id: "nav-systems", group: "Navigate", label: "Systems index", hint: "/systems", run: ({ push }) => push("/systems") },
+  { id: "nav-craft", group: "Navigate", label: "Visual craft", hint: "/#craft", run: ({ push }) => push("/#craft") },
   { id: "nav-exp", group: "Navigate", label: "Experience", hint: "/#experience", run: ({ push }) => push("/#experience") },
   { id: "ln-gh", group: "Links", label: "Open GitHub", hint: "github.com/Suraj370 ↗", run: external(site.github) },
   { id: "ln-cv", group: "Links", label: "Open Resume", hint: "resume.pdf ↗", run: external(site.resume) },

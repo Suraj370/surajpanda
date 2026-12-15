@@ -26,6 +26,7 @@ export function Backdrop({
   interactive = false,
   tone = "",
   tint,
+  mono = true,
   children,
 }: {
   /** Starts the renderer on the canvas. Must be a stable reference. */
@@ -37,6 +38,8 @@ export function Backdrop({
   tone?: string;
   /** Colour class (e.g. "bg-pass") laid over the greyscale render with mix-blend-color: keeps its light and shade, takes this hue. */
   tint?: string;
+  /** Greyscale (default). With false the scene keeps its colours; light mode inverts and hue-rotates it back. */
+  mono?: boolean;
   children?: ReactNode;
 }) {
   const support = useSyncExternalStore(noop, readSupport, () => "pending" as const);
@@ -69,12 +72,12 @@ export function Backdrop({
         : "[mask-image:linear-gradient(to_bottom,#000_70%,transparent)]";
 
   return (
-    <div ref={wrapRef} data-backdrop className={`relative isolate ${className}`}>
+    <div ref={wrapRef} data-backdrop className={`relative isolate overflow-hidden ${className}`}>
       <div aria-hidden className={`absolute inset-0 -z-10 overflow-hidden ${mask}`}>
         {near && (
           <canvas
             ref={canvasRef}
-            className={`block h-full w-full grayscale invert transition-opacity duration-1000 dark:invert-0 ${tone} ${
+            className={`block h-full w-full invert transition-opacity duration-1000 dark:invert-0 ${mono ? "grayscale" : "hue-rotate-180 dark:hue-rotate-0"} ${tone} ${
               interactive ? "cursor-grab touch-pan-y active:cursor-grabbing" : "pointer-events-none"
             } ${ready ? "opacity-100" : "opacity-0"}`}
           />

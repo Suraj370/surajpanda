@@ -5,7 +5,7 @@ import type { System } from "@/data/systems";
 /** One flagship proof block: failure first, then interactive proof, then two explicit links. */
 export function Flagship({ system, proof }: { system: System; proof: ReactNode }) {
   return (
-    <article aria-labelledby={`fs-${system.id}`} className="border-b border-line">
+    <article aria-labelledby={`fs-${system.id}`} className="border-b border-line bg-bg">
       <header className="grid gap-4 px-4 pb-5 pt-8 sm:px-6 md:grid-cols-[1fr_1.4fr] md:gap-10">
         <div>
           <p className="meta">

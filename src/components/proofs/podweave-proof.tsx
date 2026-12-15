@@ -40,15 +40,133 @@ const scenarios: { id: string; label: string; frames: Frame[] }[] = [
   },
 ];
 
-const tone = (s: Status) =>
-  s === "COMPLETED" ? "text-pass border-pass" : s === "FAILED" || s === "REJECTED" ? "text-block border-block" : s === "RUNNING" ? "text-ink border-ink" : "text-faint border-line";
+type Id = "A" | "B" | "C" | "D";
 
-function Node({ id, s }: { id: string; s: Status }) {
+const ROSE = "#f43f5e";
+
+/** Node and edge geometry for A → {B, C} → D (viewBox 320 × 176). */
+const NODE = { w: 78, h: 38 };
+const POS: Record<Id, { x: number; y: number }> = {
+  A: { x: 46, y: 96 },
+  B: { x: 160, y: 52 },
+  C: { x: 160, y: 140 },
+  D: { x: 274, y: 96 },
+};
+const EDGES: { from: Id; to: Id }[] = [
+  { from: "A", to: "B" },
+  { from: "A", to: "C" },
+  { from: "B", to: "D" },
+  { from: "C", to: "D" },
+];
+/** The cycle the first scenario submits: A → B → D → A. */
+const CYCLE_NODES = new Set<Id>(["A", "B", "D"]);
+const CYCLE_EDGES = new Set(["A-B", "B-D", "D-A"]);
+
+/** Point where the segment from a's centre toward b leaves a's box (so arrows touch the border). */
+function exit(a: Id, b: Id) {
+  const p = POS[a];
+  const q = POS[b];
+  const dx = q.x - p.x;
+  const dy = q.y - p.y;
+  const t = Math.min(NODE.w / 2 / Math.abs(dx || 1e-6), NODE.h / 2 / Math.abs(dy || 1e-6));
+  return { x: p.x + dx * t, y: p.y + dy * t };
+}
+
+const toneClass = (s: Status) =>
+  s === "COMPLETED"
+    ? "text-pass"
+    : s === "FAILED" || s === "REJECTED"
+      ? "text-block"
+      : s === "RUNNING"
+        ? "text-ink"
+        : "text-faint";
+
+function Dag({ states, cycle }: { states: Record<Id, Status>; cycle: boolean }) {
+  const edgeColor = (key: string) => (cycle && CYCLE_EDGES.has(key) ? ROSE : undefined);
   return (
-    <div className={`flex w-24 flex-col items-center border px-2 py-1.5 font-mono ${tone(s)}`}>
-      <span className="text-sm text-ink">{id}</span>
-      <span className="text-[10px]">{s}</span>
-    </div>
+    <svg
+      viewBox="0 0 320 176"
+      className="mx-auto w-full max-w-[22rem] font-mono"
+      role="img"
+      aria-label={
+        cycle
+          ? "Workflow graph A to B and C, B and C to D, with a back-edge D to A forming the cycle A, B, D"
+          : "Workflow graph A to B and C, B and C to D"
+      }
+    >
+      <defs>
+        <marker id="pw-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 8 4 0 8z" className="fill-faint" />
+        </marker>
+        <marker id="pw-arrow-rose" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 8 4 0 8z" fill={ROSE} />
+        </marker>
+      </defs>
+
+      {EDGES.map(({ from, to }) => {
+        const key = `${from}-${to}`;
+        const a = exit(from, to);
+        const b = exit(to, from);
+        const rose = edgeColor(key);
+        return (
+          <line
+            key={key}
+            x1={a.x}
+            y1={a.y}
+            x2={b.x}
+            y2={b.y}
+            strokeWidth={rose ? 1.6 : 1.2}
+            className={rose ? undefined : "stroke-faint"}
+            stroke={rose}
+            markerEnd={`url(#${rose ? "pw-arrow-rose" : "pw-arrow"})`}
+          />
+        );
+      })}
+
+      {cycle && (
+        // The back-edge the cycle scenario adds (A.dependsOn = [D]): over the top, dashed.
+        <path
+          d={`M ${POS.D.x} ${POS.D.y - NODE.h / 2} C ${POS.D.x} 4, ${POS.A.x} 4, ${POS.A.x} ${POS.A.y - NODE.h / 2}`}
+          fill="none"
+          stroke={ROSE}
+          strokeWidth={1.6}
+          strokeDasharray="5 4"
+          markerEnd="url(#pw-arrow-rose)"
+        />
+      )}
+
+      {(Object.keys(POS) as Id[]).map((id) => {
+        const { x, y } = POS[id];
+        const inCycle = cycle && CYCLE_NODES.has(id);
+        const status = states[id];
+        return (
+          <g key={id}>
+            <rect
+              x={x - NODE.w / 2}
+              y={y - NODE.h / 2}
+              width={NODE.w}
+              height={NODE.h}
+              className={`fill-panel ${inCycle ? "" : status === "—" || status === "PENDING" ? "stroke-line" : "stroke-current"} ${toneClass(status)}`}
+              stroke={inCycle ? ROSE : undefined}
+              strokeWidth={inCycle ? 1.6 : 1}
+            />
+            <text x={x} y={y - 3} textAnchor="middle" className="fill-ink" fontSize="13">
+              {id}
+            </text>
+            <text
+              x={x}
+              y={y + 11}
+              textAnchor="middle"
+              fontSize="8.5"
+              className={inCycle ? undefined : `fill-current ${toneClass(status)}`}
+              fill={inCycle ? ROSE : undefined}
+            >
+              {status}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 
@@ -76,13 +194,8 @@ export function PodweaveProof() {
           </button>
         ))}
       </div>
-      <div className="grid gap-5 bg-panel p-4 sm:grid-cols-[auto_1fr] sm:items-center">
-        <div className="mx-auto grid grid-cols-3 items-center gap-x-3 gap-y-2" aria-label="Workflow DAG state">
-          <div className="row-span-2 flex justify-center"><Node id="A" s={frame.s.A} /></div>
-          <Node id="B" s={frame.s.B} />
-          <div className="row-span-2 flex justify-center"><Node id="D" s={frame.s.D} /></div>
-          <Node id="C" s={frame.s.C} />
-        </div>
+      <div className="grid gap-5 bg-panel p-4 sm:grid-cols-[minmax(0,20rem)_1fr] sm:items-center">
+        <Dag states={frame.s} cycle={scenario.id === "cycle"} />
         <ol className="font-mono text-[12.5px] leading-relaxed" aria-live="polite">
           {scenario.frames.slice(0, f + 1).map((fr, i) => (
             <li key={i} className={fr.tone === "pass" ? "text-pass" : fr.tone === "block" ? "text-block" : i === f ? "text-ink" : "text-faint"}>

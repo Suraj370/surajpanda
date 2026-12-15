@@ -126,7 +126,7 @@ export function OceanHero({ className = "", children }: { className?: string; ch
           : { tier: state.effective, why: REASON_LABELS[state.reason] };
 
   return (
-    <div ref={wrapRef} className={`relative isolate ${className}`}>
+    <div ref={wrapRef} className={`relative isolate overflow-hidden ${className}`}>
       {/* The sea is the hero's background: it fades into the page instead of sitting in a frame.
           In light mode the white-on-black render is inverted to ink-on-paper. */}
       <div

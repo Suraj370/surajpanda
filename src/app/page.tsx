@@ -2,6 +2,7 @@ import { Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import { Code } from "@/components/code";
 import { CopyEmail } from "@/components/copy-email";
+import { Craft } from "@/components/craft";
 import { Experience } from "@/components/experience";
 import { Flagship } from "@/components/flagship";
 import { OceanHero } from "@/components/ocean/ocean-hero";
@@ -10,7 +11,6 @@ import { LeakproofProof } from "@/components/proofs/leakproof-proof";
 import { MuxledgerProof } from "@/components/proofs/muxledger-proof";
 import { PodweaveProof } from "@/components/proofs/podweave-proof";
 import { ClosingSea } from "@/components/vgpu/closing-sea";
-import { FluidPage } from "@/components/vgpu/fluid-page";
 import { SystemsBand } from "@/components/vgpu/systems-band";
 import { inspectDiff, muxChecks, muxClaimSql } from "@/content/snippets";
 import { flagships } from "@/data/systems";
@@ -41,7 +41,6 @@ export default function Home() {
 
   return (
     <>
-      <FluidPage />
       <section aria-labelledby="hero-h" className="border-b border-line">
         <OceanHero>
           <div className="grid gap-10 px-4 pb-16 pt-[15rem] sm:px-8 sm:pt-[19rem] lg:grid-cols-[1.4fr_1fr] lg:items-end">
@@ -75,7 +74,8 @@ export default function Home() {
                 </a>
                 <CopyEmail
                   label={site.email}
-                  className="px-1 py-2 font-mono text-xs text-faint underline decoration-line underline-offset-4 transition-colors hover:text-ink"
+                  icon
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/60 px-3.5 py-2 font-mono text-xs text-dim backdrop-blur transition-colors hover:border-ink hover:text-ink"
                 />
               </div>
             </div>
@@ -93,19 +93,22 @@ export default function Home() {
       </section>
 
       <section id="systems" aria-labelledby="sys-h">
-        <SystemsBand>
-          <header className="px-4 pb-24 pt-32 text-center sm:px-8">
-            <h2 id="sys-h" className="text-4xl font-medium tracking-tight sm:text-5xl">
-              Four systems. One rule.
-            </h2>
-            <p className="mx-auto mt-4 max-w-[52ch] text-dim">
-              Every one of them names its failure mode up front, then proves it with code you can read and run.
-            </p>
-            <Link href="/systems" className="meta mt-6 inline-block hover:text-ink">
-              All post-mortems →
-            </Link>
-          </header>
-        </SystemsBand>
+        <header className="relative isolate w-full overflow-hidden border-b border-line bg-bg">
+          {/* Adaptive Quality field, clipped to this banner only. */}
+          <SystemsBand>
+            <div className="px-4 pb-24 pt-32 text-center sm:px-8">
+              <h2 id="sys-h" className="text-4xl font-medium tracking-tight sm:text-5xl">
+                Four systems. One rule.
+              </h2>
+              <p className="mx-auto mt-4 max-w-[52ch] text-dim">
+                Every one of them names its failure mode up front, then proves it with code you can read and run.
+              </p>
+              <Link href="/systems" className="meta mt-6 inline-block hover:text-ink">
+                All post-mortems →
+              </Link>
+            </div>
+          </SystemsBand>
+        </header>
         {flagships.map((s) => (
           <Flagship key={s.id} system={s} proof={proofs[s.slug ?? ""]} />
         ))}
@@ -113,14 +116,16 @@ export default function Home() {
 
       <Experience />
 
+      <Craft />
+
       <section aria-labelledby="close-h" className="border-t border-line">
         <ClosingSea>
+          {/* The sky fades to the page colour behind the copy, so the sea only shows below it. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[72%] bg-gradient-to-b from-bg from-45% to-transparent"
+          />
           <div className="pointer-events-none relative px-4 pb-48 pt-28 text-center sm:px-8">
-            {/* Soft scrim so the copy stays readable over bright water. */}
-            <div
-              aria-hidden
-              className="absolute inset-x-0 top-10 -z-10 mx-auto h-80 max-w-2xl bg-[radial-gradient(closest-side,var(--bg),transparent)] opacity-90"
-            />
             <h2 id="close-h" className="text-4xl font-medium tracking-tight sm:text-5xl">
               Building something that has to hold?
             </h2>
@@ -156,7 +161,7 @@ export default function Home() {
         >
           examples
         </a>{" "}
-        (MIT): Particles ocean, Adaptive Quality, Interactive Fluid (in colour, across the whole page) and FFT ocean surface.
+        (MIT): Particles ocean in the hero, Adaptive Quality behind &ldquo;Four systems&rdquo;, and FFT ocean surface in the closing section.
       </p>
     </>
   );

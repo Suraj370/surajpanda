@@ -44,13 +44,16 @@ export function SystemsBand({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <Backdrop start={start} tint="bg-pass" className="border-b border-line">
+    // Colour: greyscale field tinted teal, then dimmed (brightness acts before the light-mode invert,
+    // so dark mode gets a deep haze and light mode a pale one). The text-vignette pool clears the copy.
+    <Backdrop start={start} tint="bg-[#0d9488]" tone="brightness-[.5] contrast-[1.1]" className="h-full w-full">
+      <div aria-hidden className="text-vignette pointer-events-none absolute inset-0" />
       {state && (
         <div className="absolute right-3 top-3 z-10 flex items-center gap-2 font-mono text-[10px] text-faint sm:right-6 sm:top-6">
           <span aria-live="polite">
             field · <span className="text-ink">{state.effective}</span> · {REASON[state.reason]}
           </span>
-          <span role="radiogroup" aria-label="Field quality" className="flex overflow-hidden rounded border border-line bg-bg/60 backdrop-blur">
+          <span role="radiogroup" aria-label="Field quality" className="flex overflow-hidden rounded border border-line bg-bg/70 backdrop-blur">
             {PREFS.map((p) => (
               <button
                 key={p}
@@ -68,7 +71,7 @@ export function SystemsBand({ children }: { children: ReactNode }) {
           </span>
         </div>
       )}
-      {children}
+      <div className="relative">{children}</div>
     </Backdrop>
   );
 }

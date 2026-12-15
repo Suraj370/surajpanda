@@ -113,3 +113,13 @@ p { text-wrap: pretty; }
   transform-origin: 50% 0;
   mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
 }
+
+/* Soft contrast pool behind centred section copy that sits on a live backdrop. */
+.text-vignette {
+  background: radial-gradient(
+    ellipse 38% 46% at 50% 50%,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--bg) 78%, transparent) 45%,
+    transparent 100%
+  );
+}

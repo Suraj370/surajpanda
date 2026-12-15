@@ -4,8 +4,8 @@ import { PaletteTrigger } from "./palette-trigger";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
-  { href: "/#systems", label: "Systems", className: "hidden sm:block" },
-  { href: "/systems", label: "Post-Mortems" },
+  { href: "/systems", label: "Systems" },
+  { href: "/#craft", label: "Visual Craft" },
   { href: "/#experience", label: "Experience", className: "hidden sm:block" },
 ];
 

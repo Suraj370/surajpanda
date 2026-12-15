@@ -5,7 +5,7 @@ export const alt = "Suraj Panda — Backend, distributed systems & AI safety";
 export const size = ogSize;
 export const contentType = "image/png";
 
-// Matches the home page: serif name, the hero's dot sea, the fluid's purple / navy / green.
+// Matches the home page: serif name and the hero's dot sea, with a purple / navy / green glow.
 export default async function Image() {
   return new ImageResponse(
     (
