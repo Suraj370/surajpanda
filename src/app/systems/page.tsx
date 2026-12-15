@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { SystemsTable } from "@/components/systems-table";
 import { systems } from "@/data/systems";
 
+const title = "Systems & post-mortems";
+const description = "Index of systems and engineering post-mortems: the failure each one solves, the stack, and the proof.";
+
+// Page-level openGraph replaces the layout's; the image is inherited from the root opengraph-image.
 export const metadata: Metadata = {
-  title: "Systems & post-mortems",
-  description: "Index of systems and engineering post-mortems: the failure each one solves, the stack, and the proof.",
+  title,
+  description,
+  openGraph: { title: `${title} · Suraj Panda`, description, url: "/systems", siteName: "Suraj Panda", type: "website" },
+  twitter: { card: "summary_large_image", title: `${title} · Suraj Panda`, description },
 };
 
 export default function SystemsIndex() {

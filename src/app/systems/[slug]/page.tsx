@@ -16,7 +16,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const system = getSystem(slug);
   if (!system) return {};
-  return { title: `${system.name} — post-mortem`, description: system.thesis ?? system.failure };
+  const title = `${system.name} — post-mortem`;
+  const description = system.thesis ?? system.failure;
+  // Page-level openGraph replaces the layout's, so share previews name this system, not the home page.
+  // The image itself comes from ./opengraph-image.tsx.
+  return {
+    title,
+    description,
+    alternates: { canonical: `/systems/${slug}` },
+    openGraph: { title, description, url: `/systems/${slug}`, siteName: "Suraj Panda", type: "article" },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 const order = Object.keys(sectionTitles) as SectionId[];
