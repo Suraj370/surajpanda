@@ -13,7 +13,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 const title = "Suraj Panda — Backend, distributed systems & AI safety";
 const description =
-  "Systems that fail loudly instead of silently: deterministic state, safe tool execution for LLMs, and low-overhead infrastructure in Go, TypeScript and Python.";
+  "Resilient systems and interfaces that feel physical: deterministic state, safe tool execution for LLMs, and low-overhead infrastructure in Go, TypeScript and Python.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

@@ -49,8 +49,9 @@ export default function Home() {
                 Suraj Panda<span className="text-faint">.</span>
               </p>
               <h1 id="hero-h" className="mt-6 max-w-[22ch] text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
-                I build systems that fail <em className={`${serif.className} text-[1.15em] font-normal`}>loudly</em>{" "}
-                instead of silently.
+                I build resilient systems
+                <br />
+                and interfaces that feel <em className={`${serif.className} text-[1.15em] font-normal`}>physical</em>.
               </h1>
               <p className="mt-4 max-w-[52ch] text-dim">
                 Like the sea above: when the GPU can&apos;t keep up, it drops to a cheaper tier once and tells you

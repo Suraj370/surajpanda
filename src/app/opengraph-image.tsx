@@ -15,10 +15,12 @@ export default async function Image() {
           <div style={{ display: "flex", fontFamily: "Instrument Serif", fontSize: 140, lineHeight: 1, letterSpacing: -3 }}>
             Suraj Panda<span style={{ color: og.faint }}>.</span>
           </div>
-          <div style={{ display: "flex", alignItems: "baseline", fontSize: 40, fontWeight: 500, marginTop: 22, color: og.ink }}>
-            I build systems that fail&nbsp;
-            <span style={{ fontFamily: "Instrument Serif", fontSize: 52, fontWeight: 400, lineHeight: 1 }}>loudly</span>
-            &nbsp;instead of silently.
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 40, fontWeight: 500, lineHeight: 1.2, marginTop: 22, color: og.ink }}>
+            <div style={{ display: "flex" }}>I build resilient systems</div>
+            <div style={{ display: "flex", alignItems: "baseline" }}>
+              and interfaces that feel&nbsp;
+              <span style={{ fontFamily: "Instrument Serif", fontSize: 52, fontWeight: 400, lineHeight: 1 }}>physical</span>.
+            </div>
           </div>
         </div>
         <OgChips items={["Backend", "Distributed systems", "AI safety"]} />
