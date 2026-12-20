@@ -45,6 +45,25 @@ export const inspectDiff = `# src/inspect_ai/tool/_tools/_computer/_resources/to
 +        # exit 0 with an \`error\` so the host raises a ToolError the model can retry
 +        print(json.dumps({"output": None, "error": str(e), "base64_image": None}))`;
 
+export const mooncakeAbortDiff = `# mooncake-reshard/python/mooncake/reshard/weight/_store/writer.py
+     def abort(self) -> None:
+-        if self._closed:
++        if self._committed or self._aborted:
+             return
+         ...
+         self._closed = True
+-        if self._receipts:
++        if self._upload_started:
+             self._weight_store.abort_upload(self._plan, self._receipts)
++        self._aborted = True
+
+     def _flush_participant(self, participant_id):
+         ...
++        # Set before upload() so a flush that fails after storing payloads is
++        # still cleaned up by abort().
++        self._upload_started = True
+         receipts = self._weight_store.upload(...)`;
+
 export const podweaveValidate = `// src/backend/dag.ts
 function assertAcyclic(steps: WorkflowStep[]): void {
   const byId = new Map(steps.map((step) => [step.id, step]))

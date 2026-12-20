@@ -23,7 +23,7 @@ const flush = "border-0 [&_figcaption]:px-4";
 const setup = [
   { k: "Focus", v: "Backend · distributed systems · AI safety" },
   { k: "Stack", v: "Go · TypeScript · Python · Postgres" },
-  { k: "Open source", v: "inspect_ai #5927 · merged" },
+  { k: "Open source", v: "inspect_ai #5927 · Mooncake #5916 · merged" },
 ] as const;
 
 export default function Home() {

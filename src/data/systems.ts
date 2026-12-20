@@ -99,6 +99,22 @@ export const systems: System[] = [
     source: { label: "Source", href: "https://github.com/Suraj370/booking-contention-api" },
     flagship: false,
   },
+  {
+    id: "06",
+    slug: "mooncake-abort",
+    name: "Mooncake",
+    kind: "Open-source fix in Kimi’s LLM serving platform · merged PR #5916",
+    categories: ["Systems", "Open Source"],
+    failure: "An aborted weight upload left model weights pinned in memory that eviction can’t reclaim",
+    problem:
+      "Mooncake’s snapshot writer cleaned up a failed upload only if it held receipts, and receipts arrive only once everything has succeeded. If the first flush failed after writing, the abort skipped cleanup and left hard-pinned weights behind that no manifest pointed to.",
+    thesis:
+      "Record that an upload has started before touching the store, clean up the whole plan on abort, and keep the abort retryable until cleanup has actually finished.",
+    stack: ["Python", "pytest", "Mooncake Store"],
+    readTime: "4 min",
+    source: { label: "Merged PR", href: "https://github.com/kvcache-ai/Mooncake/pull/5916" },
+    flagship: false,
+  },
 ];
 
 export const flagships = systems.filter((s) => s.flagship);
