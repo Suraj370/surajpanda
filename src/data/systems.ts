@@ -115,6 +115,22 @@ export const systems: System[] = [
     source: { label: "Merged PR", href: "https://github.com/kvcache-ai/Mooncake/pull/5916" },
     flagship: false,
   },
+  {
+    id: "07",
+    slug: "astrbot-persona",
+    name: "AstrBot",
+    kind: "Open-source fix in an AI agent framework · merged PR #12106",
+    categories: ["Open Source"],
+    failure: "Uploading a file silently replaced the bot’s persona and restrictions with the file’s text",
+    problem:
+      "AstrBot’s Anthropic adapter kept only the last system message. File extraction adds the uploaded file’s text as a system message, so on those turns Claude got the file as its whole system prompt and never saw the persona. Nothing was logged.",
+    thesis:
+      "When a provider accepts only one system field, merge every system message into it in order; never let the last one win.",
+    stack: ["Python", "pytest", "Anthropic API"],
+    readTime: "3 min",
+    source: { label: "Merged PR", href: "https://github.com/AstrBotDevs/AstrBot/pull/12106" },
+    flagship: false,
+  },
 ];
 
 export const flagships = systems.filter((s) => s.flagship);

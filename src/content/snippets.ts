@@ -64,6 +64,24 @@ export const mooncakeAbortDiff = `# mooncake-reshard/python/mooncake/reshard/wei
 +        self._upload_started = True
          receipts = self._weight_store.upload(...)`;
 
+export const astrbotSystemDiff = `# astrbot/core/provider/sources/anthropic_source.py
+-        system_prompt = ""
++        system_parts: list[str | list] = []
+         for message in messages:
+             if message["role"] == "system":
+-                system_prompt = message["content"] or "<empty system prompt>"
++                system_parts.append(message["content"] or "<empty system prompt>")
+         ...
++        if all(isinstance(part, str) for part in system_parts):
++            system_prompt = "\\n\\n".join(system_parts)
++        else:
++            system_prompt = []
++            for part in system_parts:
++                if isinstance(part, str):
++                    system_prompt.append({"type": "text", "text": part})
++                else:
++                    system_prompt.extend(part)`;
+
 export const podweaveValidate = `// src/backend/dag.ts
 function assertAcyclic(steps: WorkflowStep[]): void {
   const byId = new Map(steps.map((step) => [step.id, step]))
